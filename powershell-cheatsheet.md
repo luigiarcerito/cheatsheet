@@ -26,6 +26,9 @@
     - [store password with `cmdkey`](#store-password-with-cmdkey)
     - [PowerShell code executed at PowerShell starts](#powershell-code-executed-at-powershell-starts)
     - [download files from other instances](#download-files-from-other-instances)
+  - [PUBLIC FIXED IP](#public-fixed-ip)
+    - [get IP public address](#get-ip-public-address)
+    - [domain name and public IP](#domain-name-and-public-ip)
 
 ## MANAGING FILE
 
@@ -201,4 +204,31 @@ cmdkey /delete:TERMSRV/$SERVER_ADDRESS
 
 ```powershell
 pscp -i 'C:\\path\\to\\encryptedKey\\encryptedKey.ppk' $USER@$HOSTNAME$:/path/to/file/fileName.txt 'C:\\path\\to\\destinationFolder\'
+```
+
+## PUBLIC FIXED IP
+
+### get IP public address
+
+- unix
+  
+```sh
+curl https://checkip.amazonaws.com/
+curl ifconfig.io/forwarded
+```
+
+- windows
+
+```powershell
+(Invoke-WebRequest -Uri "https://checkip.amazonaws.com/" -UseBasicParsing).Content.Trim()
+
+# retrieve also proxy/vpn IP address
+(Invoke-WebRequest -Uri "ifconfig.io/forwarded" -UseBasicParsing).Content.Trim()
+```
+
+### domain name and public IP
+
+```sh
+# query DNS server to obtain domain name and public IP
+nslookup myip.opendns.com resolver1.opendns.com
 ```

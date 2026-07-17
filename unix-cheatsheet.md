@@ -1,6 +1,6 @@
-# 🟨 unix-cheatsheet
+# unix-cheatsheet
 
-- [🟨 unix-cheatsheet](#-unix-cheatsheet)
+- [unix-cheatsheet](#unix-cheatsheet)
   - [UNIX SYSTEM](#unix-system)
     - [display unix processes](#display-unix-processes)
     - [snapshot current process](#snapshot-current-process)
