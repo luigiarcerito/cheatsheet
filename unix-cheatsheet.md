@@ -34,6 +34,7 @@
     - [count all file in a directory](#count-all-file-in-a-directory)
     - [list large file](#list-large-file)
     - [list file/directory ordered by name and creation asc](#list-filedirectory-ordered-by-name-and-creation-asc)
+    - [search files](#search-files)
   - [LESS](#less)
     - [follow a file](#follow-a-file)
     - [read file with line number](#read-file-with-line-number)
@@ -53,6 +54,7 @@
     - [check dependencies](#check-dependencies)
     - [reading inside binary file](#reading-inside-binary-file)
     - [secure copy a file](#secure-copy-a-file)
+    - [remove files](#remove-files)
   - [ZIP](#zip)
     - [compress one or more file](#compress-one-or-more-file)
     - [compress more than one file into one archive](#compress-more-than-one-file-into-one-archive)
@@ -291,6 +293,16 @@ find . -type f -iname "*boo*" 2>/dev/null | sort -n
 find . -type d -iname "*boo*" 2>/dev/null | sort -n
 ```
 
+### search files
+
+```sh
+# display file from 3 days before current date --> wed-thu-fri
+start=20250101; end=$(date -d "3 days ago" +%Y%m%d); for (( date=$start; date<=$end; date++ )); do find /path/to/files/* -type f -name "*$date*"; find /path/to/files/* -type f -name "*$date*"; done
+
+# display file from 5 days before current date --> mon-tue
+start=20250101; end=$(date -d "5 days ago" +%Y%m%d); for (( date=$start; date<=$end; date++ )); do find /path/to/files/* -type f -name "*$date*"; find /path/to/files/* -type f -name "*$date*"; done
+```
+
 ## LESS
 
 ### follow a file
@@ -401,6 +413,16 @@ strings filename
 
 ```sh
 scp -pr filename.txt /path/to/file/filename.txt
+```
+
+### remove files
+
+```sh
+# remove file from 3 days before current date --> wed-thu-fri
+start=20260101; end=$(date -d "3 days ago" +%Y%m%d); for (( date=$start; date<=$end; date++ )); do find /path/to/files/* -type f -name "*$date*" -exec rm {} \;; find /path/to/files/* -type d -name "*$date*" -exec rm -r {} \;; done 2>/dev/null
+
+# remove file from 5 days before current date --> mon-tue
+start=20260101; end=$(date -d "5 days ago" +%Y%m%d); for (( date=$start; date<=$end; date++ )); do find /path/to/files/* -type f -name "*$date*" -exec rm {} \;; find /path/to/files/* -type d -name "*$date*" -exec rm -r {} \;; done 2>/dev/null
 ```
 
 ## ZIP

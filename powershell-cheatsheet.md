@@ -58,13 +58,26 @@ get-content C:\path\to\file\filename.log -wait -Tail 1 | Where-Object {$_ -match
 ### search for files
 
 ```powershell
+# search specific file name with wildcards, defining a path
 Get-ChildItem -Path C:\path\to\file\ -Filter *240503* -Recurse -ErrorAction SilentlyContinue
+
+# display file from 3 days before current date
+$start = 20250101; $end = (Get-Date).AddDays(-3).ToString('yyyyMMdd'); $start..$end | ForEach-Object { Get-ChildItem -Path "C:\path\to\files\*" -Recurse -Filter "*$_*" }
+
+# display file from 5 days before current date
+$start = 20250101; $end = (Get-Date).AddDays(-5).ToString('yyyyMMdd'); $start..$end | ForEach-Object { Get-ChildItem -Path "C:\path\to\files\*" -Recurse -Filter "*$_*" }
 ```
 
 ### remove files
 
 ```powershell
 Remove-Item -Path "C:\path\to\file\*240503*"
+
+# remove file from 3 days before current date --> wed-thu-fri
+$start = 20260101; $end = (Get-Date).AddDays(-3).ToString('yyyyMMdd'); $start..$end | ForEach-Object { Get-ChildItem -Path "C:\path\to\files\*" -Recurse -Filter "*$_*" | Remove-Item -Confirm:$false }
+
+# remove file from 5 days before current date --> mon-tue
+$start = 20260101; $end = (Get-Date).AddDays(-5).ToString('yyyyMMdd'); $start..$end | ForEach-Object { Get-ChildItem -Path "C:\path\to\files\*" -Recurse -Filter "*$_*" | Remove-Item -Confirm:$false }
 ```
 
 ### combine files into one
