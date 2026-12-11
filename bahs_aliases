@@ -1,0 +1,29 @@
+# color
+alias ls='ls --color=auto'
+alias dir='dir --color=auto'
+alias grep='grep --color=auto'
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias diff='diff --color=auto'
+
+# long list format with hidden files
+alias ll='ls -la'
+alias llh='ls -lah'
+
+# disk space
+alias df='df -T --total'
+
+# interactive - verbose - secure
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -Iv'
+alias mkdir='mkdir -v'
+
+# navigation
+alias ..='cd ..'
+alias ...='cd ../..'
+alias home='cd ~/'
+
+# system commands
+alias update='sudo apt update && sudo apt upgrade'
+alias clean='sudo apt autoremove && sudo apt autoclean'
