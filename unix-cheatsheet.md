@@ -2,23 +2,9 @@
 
 - [unix-cheatsheet](#unix-cheatsheet)
   - [UNIX SYSTEM](#unix-system)
-    - [display unix processes](#display-unix-processes)
-    - [snapshot current process](#snapshot-current-process)
-    - [display amount free memory](#display-amount-free-memory)
-    - [list processes by RAM used](#list-processes-by-ram-used)
-    - [kill process](#kill-process)
-    - [list TCP sockets](#list-tcp-sockets)
     - [check OS version](#check-os-version)
     - [leave command running](#leave-command-running)
     - [add alias](#add-alias)
-    - [check port in use](#check-port-in-use)
-    - [background commands](#background-commands)
-  - [DISK SPACES](#disk-spaces)
-    - [list disk space](#list-disk-space)
-    - [display file size](#display-file-size)
-    - [estimate directory size](#estimate-directory-size)
-    - [sort all by size in current directory](#sort-all-by-size-in-current-directory)
-    - [list file by size in current directory and subdirectory](#list-file-by-size-in-current-directory-and-subdirectory)
   - [GREP](#grep)
     - [grep with no permission denied](#grep-with-no-permission-denied)
     - [search in all files in a directory](#search-in-all-files-in-a-directory)
@@ -73,53 +59,6 @@
 
 ## UNIX SYSTEM
 
-### display unix processes
-
-```sh
-top
-
-htop
-
-# "press M (uppercase) to sort by memory usage"
-# "press e (lowercase) to change the memory size's display"
-# "press Z (uppercase) for colors"
-# "press W (uppercase) to write current settings"
-# "press h (lowercase) for help"
-# "press q (lowercase) to quit"
-```
-
-### snapshot current process
-
-```sh
-ps aux
-ps -edalf
-ps -edalf | grep 'boo'
-```
-
-### display amount free memory
-
-```sh
-watch "free -h --si"
-```
-
-### list processes by RAM used
-
-```sh
-echo -e "Memory Usage (MB)\tPID\t\tProcess Name\t\tFull Command"; ps aux | awk '{printf "%8.3f MB\t\t%-10s\t%-20s\t%s\n", $6/1024, $2, $11, $0}' | sort -nr
-```
-
-### kill process
-
-```sh
-kill -9 $PID
-```
-
-### list TCP sockets
-
-```sh
-netstat -nlp | grep LISTEN | grep $IP_ADDRESS
-```
-
 ### check OS version
 
 ```sh
@@ -137,63 +76,6 @@ watch -n 5 ls -alf
 ```sh
 alias ll="ls -alf"
 source ~/.bashrc
-```
-
-### check port in use
-
-```sh
-netstat -tuln
-
-netstat -an | grep :$PORT
-
-lsof -i
-```
-
-### background commands
-
-```sh
-# run command in background
-vi filename.txt &
-
-# check what is in background
-jobs
-
-# open what is in background with relative ID
-fg $ID
-```
-
-## DISK SPACES
-
-### list disk space
-
-```sh
-df -Tha --total
-```
-
-### display file size
-
-```sh
-df -ha --total /path/to/file/filename.txt
-```
-
-### estimate directory size
-
-```sh
-du -hc /path/to/directory
-```
-
-### sort all by size in current directory
-
-```sh
-du -sk * 2> /dev/null | sort -rn
-```
-
-### list file by size in current directory and subdirectory
-
-```sh
-find . -type f -exec du -ah {} + 2>/dev/null | grep -v "/$" | sort -rh | head -160
-
-find /path/to/files/. -type f -exec du -ah {} + 2>/dev/null | grep -v "/$" | sort -rh | head -160
 ```
 
 ## GREP
