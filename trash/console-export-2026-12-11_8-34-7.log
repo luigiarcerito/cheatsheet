@@ -1,0 +1,33 @@
+ppp connect inst  IGD.WD1.WCD1.WCPPP1 homeCtrl.js:886:17
+XHR POST
+http://192.168.1.1/status.cgi?service=home_all_sysinfo
+[HTTP/1.1 200 OK 111ms]
+start time homeCtrl.js:892:25
+enter timeout homeCtrl.js:894:29
+XHR GET
+http://192.168.1.1/status.cgi?IF_ENCODE=&IF_ENCODE_FLAG=false&_=1796974202204&cmd=wan&inst=IGD.WD1.WCD1.WCPPP1&nvget=home_all_sysinfo&sessionKey=19736bf9e60d417f803c5d9f2f88c3114ad15a61b67554ec799ebfa32a9701d3&type=ppp
+[HTTP/1.1 200 OK 93ms]
+Received home_all_sysinfo 
+Object { home_all_sysinfo: "end", wanInfo: {…} }
+angular.min.js:127:303
+XHR GET
+http://192.168.1.1/status.cgi?IF_ENCODE=&IF_ENCODE_FLAG=false&_=1796974205310&cmd=wan&inst=IGD.WD1.WCD1.WCPPP1&nvget=home_all_sysinfo&sessionKey=19736bf9e60d417f803c5d9f2f88c3114ad15a61b67554ec799ebfa32a9701d3&type=ppp
+[HTTP/1.1 200 OK 87ms]
+Received home_all_sysinfo 
+Object { home_all_sysinfo: "end", wanInfo: {…} }
+angular.min.js:127:303
+XHR GET
+http://192.168.1.1/status.cgi?IF_ENCODE=&IF_ENCODE_FLAG=false&_=1796974208410&cmd=wan&inst=IGD.WD1.WCD1.WCPPP1&nvget=home_all_sysinfo&sessionKey=19736bf9e60d417f803c5d9f2f88c3114ad15a61b67554ec799ebfa32a9701d3&type=ppp
+[HTTP/1.1 200 OK 87ms]
+Received home_all_sysinfo 
+Object { home_all_sysinfo: "end", wanInfo: {…} }
+angular.min.js:127:303
+XHR GET
+http://192.168.1.1/status.cgi?IF_ENCODE=&IF_ENCODE_FLAG=false&_=1796974211503&cmd=wan&inst=IGD.WD1.WCD1.WCPPP1&nvget=home_all_sysinfo&sessionKey=19736bf9e60d417f803c5d9f2f88c3114ad15a61b67554ec799ebfa32a9701d3&type=ppp
+[HTTP/1.1 200 OK 101ms]
+Received home_all_sysinfo 
+Object { home_all_sysinfo: "end", wanInfo: {…} }
+angular.min.js:127:303
+GET
+http://192.168.1.1/static/images/bg_black.jpg
+[HTTP/1.1 200 OK 0ms]
