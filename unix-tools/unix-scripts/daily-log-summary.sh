@@ -10,7 +10,7 @@ echo "Date: $(date)"
 
 echo ""
 echo "Errors today:"
-journalctl --since today -p err --no-pager | wc -l\
+journalctl --since today -p err --no-pager | wc -l
 
 echo ""
 echo "Top Error Messages:"
